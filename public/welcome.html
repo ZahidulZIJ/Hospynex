@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOSPYNEX | Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✚</span><span><b>HOSPYNEX</b><small>Smart Hospital Management System</small></span></a>
+    <div class="page-heading"><b>Admin Dashboard</b><small>Hospital Command Center</small></div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button><div class="top-actions"><span class="live"><i></i> Live System</span><span class="date" id="currentDate"></span><button class="icon-btn notification" aria-label="Notifications">♧<em>3</em></button><div class="profile"><span class="avatar">A</span><span><b id="adminName">Admin</b><small id="adminRole">Super Admin</small></span><button id="logout" title="Sign out">⌄</button></div></div>
+  </header>
+
+  <nav class="module-nav" id="moduleNav" aria-label="Hospital modules">
+    <button class="module active" data-module="Dashboard"><span>⌂</span>Dashboard</button>
+    <a class="module" href="/patients.html"><span>♟</span>Patients</a>
+    <a class="module" href="/module.html?m=doctors"><span>⚕</span>Doctors & Staff</a>
+    <a class="module" href="/module.html?m=appointments"><span>▦</span>Appointments</a>
+    <a class="module" href="/module.html?m=beds"><span>▤</span>Bed Management</a>
+    <a class="module" href="/module.html?m=laboratory"><span>⚗</span>Laboratory</a>
+    <a class="module" href="/module.html?m=medicines"><span>◇</span>Pharmacy</a>
+    <a class="module" href="/module.html?m=blood_inventory"><span>♥</span>Blood Bank</a>
+    <a class="module" href="/module.html?m=ambulances"><span>🚑</span>Ambulance</a>
+    <a class="module" href="/module.html?m=emergencies"><span>✚</span>Emergency</a>
+    <a class="module" href="/module.html?m=equipment"><span>⚙</span>Equipment</a>
+    <a class="module" href="/module.html?m=ot_schedules"><span>✚</span>OT Management</a>
+    <a class="module" href="/module.html?m=bills"><span>＄</span>Billing & Discharge</a>
+    <a class="module" href="/module.html?m=bills"><span>▥</span>Reports</a>
+    <button class="module" data-module="Settings"><span>⚙</span>Settings</button>
+    <div class="nav-promo"><b>Better Care,<br>A Healthier Tomorrow</b><small>HOSPYNEX · Smart Hospital</small></div>
+  </nav>
+
+  <main class="dashboard-content">
+    <div class="welcome-line"><div><span class="eyebrow">OVERVIEW</span><h1>Hospital Dashboard</h1><p>Here’s what’s happening across your hospital today.</p></div><button class="date-filter" id="todayFilter">▦ Today <span>⌄</span></button></div>
+
+    <section class="summary-grid" id="summaryGrid">
+      <article class="summary-card blue"><div class="card-head"><span class="metric-icon">♟</span><span class="trend up">↑ 12%</span></div><h3>Patient Flow Summary</h3><div class="main-number">248</div><div class="metric-label">Total Patients Today</div><div class="breakdown"><span><b>27</b>Waiting</span><span><b>38</b>In Consultation</span><span><b>183</b>Completed</span></div></article>
+      <article class="summary-card green"><div class="card-head"><span class="metric-icon">▣</span><span class="trend up">↑ 15%</span></div><h3>Income Summary</h3><div class="main-number">৳85,500</div><div class="metric-label">Today's Total Income</div><div class="breakdown"><span><b>৳25k</b>Consultation</span><span><b>৳35k</b>Lab</span><span><b>৳25.5k</b>Others</span></div></article>
+      <article class="summary-card purple"><div class="card-head"><span class="metric-icon">◇</span><span class="trend down">↓ 5%</span></div><h3>Medicine Summary</h3><div class="main-number">1,250</div><div class="metric-label">Total Stock Units</div><div class="breakdown"><span><b>145</b>Available</span><span><b>12</b>Low Stock</span><span><b>3</b>Out of Stock</span></div></article>
+      <article class="summary-card cyan"><div class="card-head"><span class="metric-icon">▤</span></div><h3>Available Bed Status</h3><div class="main-number">14 / 60</div><div class="metric-label">Available Beds</div><div class="breakdown"><span><b>46</b>Occupied</span><span><b>2</b>Cleaning</span><span><b>12</b>Reserved</span></div></article>
+      <article class="summary-card mint"><div class="card-head"><span class="metric-icon">⚕</span></div><h3>Available Doctor Status</h3><div class="main-number">12 / 20</div><div class="metric-label">Currently Available</div><div class="breakdown"><span><b>12</b>Available</span><span><b>5</b>In Consultation</span><span><b>3</b>Off Duty</span></div></article>
+      <article class="summary-card orange"><div class="card-head"><span class="metric-icon">🚑</span></div><h3>Ambulance Status</h3><div class="main-number">3 / 5</div><div class="metric-label">Active Ambulances</div><div class="breakdown"><span><b>2</b>Available</span><span><b>2</b>On Duty</span><span><b>1</b>Emergency</span></div></article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel analytics">
+        <div class="panel-title"><div><span class="panel-icon">▥</span><b>Patient Flow Analytics</b></div><select id="chartPeriod" aria-label="Chart period"><option>Today</option><option>This Week</option><option>This Month</option></select></div>
+        <div class="legend"><span><i class="dot blue-dot"></i>Admitted</span><span><i class="dot teal-dot"></i>Consultation</span><span><i class="dot purple-dot"></i>Discharged</span></div>
+        <div class="chart-wrap"><div class="y-labels"><span>150</span><span>100</span><span>50</span><span>0</span></div><svg class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Patient flow line chart"><g class="grid-lines"><path d="M0 12H600 M0 65H600 M0 118H600 M0 171H600"/></g><polyline class="line l1" points="0,130 120,92 240,55 360,78 480,90 600,68"/><polyline class="line l2" points="0,145 120,111 240,90 360,103 480,112 600,110"/><polyline class="line l3" points="0,158 120,145 240,125 360,121 480,115 600,100"/><g class="points p1"><circle cx="0" cy="130" r="4"/><circle cx="120" cy="92" r="4"/><circle cx="240" cy="55" r="4"/><circle cx="360" cy="78" r="4"/><circle cx="480" cy="90" r="4"/><circle cx="600" cy="68" r="4"/></g></svg></div>
+        <div class="x-labels"><span>8AM</span><span>10AM</span><span>12PM</span><span>2PM</span><span>4PM</span><span>6PM</span></div>
+      </article>
+      <article class="panel alerts">
+        <div class="panel-title red-title"><div><span class="panel-icon">⚠</span><b>Emergency Alerts</b></div><a href="#" class="view-all" data-view="Emergency">View All →</a></div>
+        <div class="alert-list">
+          <div class="alert-row"><span class="severity critical">Critical</span><div><b>Emergency Case #1024</b><small>ICU bed allocation pending</small></div><time>2:30 PM</time></div>
+          <div class="alert-row"><span class="severity warning">Warning</span><div><b>O− Blood Stock Low</b><small>Only 2 units remaining</small></div><time>1:45 PM</time></div>
+          <div class="alert-row"><span class="severity info">Info</span><div><b>Equipment Maintenance Due</b><small>Ventilator #V-102</small></div><time>12:20 PM</time></div>
+        </div>
+      </article>
+      <article class="panel activities">
+        <div class="panel-title"><div><span class="panel-icon">◷</span><b>Recent Hospital Activities</b></div><a href="#" class="view-all" data-view="Reports">View All →</a></div>
+        <div class="activity-list">
+          <div class="activity-row"><i class="a-green"></i><div><b>Patient Registration</b><small>#P-2478</small></div><time>2:42 PM</time></div>
+          <div class="activity-row"><i class="a-green"></i><div><b>Appointment Booked</b><small>Dr. Ahmed</small></div><time>2:40 PM</time></div>
+          <div class="activity-row"><i class="a-orange"></i><div><b>Medicine Dispensed</b><small>#M-1203</small></div><time>2:38 PM</time></div>
+          <div class="activity-row"><i class="a-orange"></i><div><b>Patient Discharged</b><small>#P-2461</small></div><time>2:35 PM</time></div>
+          <div class="activity-row"><i class="a-blue"></i><div><b>Ambulance Dispatched</b><small>#A-03</small></div><time>2:33 PM</time></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="statusbar"><span class="health"><b>✓</b> Hospital Health Score: <strong>92/100</strong><i><em></em></i></span><span class="footer-brand">HOSPYNEX <i>Smarter Management. Better Care.</i></span><span class="online"><i></i> All Systems Online <small>v1.0.0</small></span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="dashboard.js"></script>
+</body></html>
