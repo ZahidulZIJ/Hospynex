@@ -12,3 +12,5 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
+      - key: NODE_VERSION
+        value: 22.22.0
