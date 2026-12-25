@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hospynex
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/hospynex.db
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: hospynex-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fa5"><title>HOSPYNEX | Patient Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="patients.css">
+</head><body>
+<div class="app-shell">
+<header class="topbar">
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="/welcome.html"><span class="brand-mark">✚</span><span><b>HOSPYNEX</b><small>Smart Hospital Management System</small></span></a>
+  <div class="page-heading"><b>Patient Management</b><small>Hospital Command Center</small></div>
+  <div class="top-actions"><span class="live"><i></i> Demo Environment</span><span class="date" id="currentDate"></span><div class="profile"><span class="avatar">A</span><span><b id="adminName">Admin</b><small id="adminRole">Administrator</small></span><button id="logout" title="Sign out">⌄</button></div></div>
+</header>
+<nav class="module-nav" id="moduleNav" aria-label="Hospital modules">
+  <a class="module" href="/welcome.html"><span>⌂</span>Dashboard</a>
+  <a class="module active" href="/patients.html"><span>♟</span>Patients</a>
+  <button class="module" data-coming="Doctors & Staff"><span>⚕</span>Doctors & Staff</button>
+  <button class="module" data-coming="Appointments"><span>▦</span>Appointments</button>
+  <button class="module" data-coming="Bed Management"><span>▤</span>Bed Management</button>
+  <button class="module" data-coming="Laboratory"><span>⚗</span>Laboratory</button>
+  <button class="module" data-coming="Pharmacy"><span>◇</span>Pharmacy</button>
+  <button class="module" data-coming="Blood Bank"><span>♥</span>Blood Bank</button>
+  <button class="module" data-coming="Ambulance"><span>🚑</span>Ambulance</button>
+  <button class="module" data-coming="Emergency"><span>✚</span>Emergency</button>
+  <button class="module" data-coming="Equipment"><span>⚙</span>Equipment</button>
+  <button class="module" data-coming="OT Management"><span>✚</span>OT Management</button>
+  <button class="module" data-coming="Billing & Discharge"><span>＄</span>Billing & Discharge</button>
+  <button class="module" data-coming="Reports"><span>▥</span>Reports</button>
+  <button class="module" data-coming="Settings"><span>⚙</span>Settings</button>
+</nav>
+<main class="dashboard-content patient-content">
+  <div class="breadcrumbs"><a href="/welcome.html">Dashboard</a><span>/</span><b>Patient Management</b></div>
+  <div class="welcome-line"><div><span class="eyebrow">HOSPITAL OPERATIONS</span><h1>Patient Management</h1><p>Register, search and manage patient records.</p></div><button class="primary-btn" id="addPatient">＋ Add New Patient</button></div>
+  <div class="demo-notice"><span>ⓘ</span><div><b>DEMO DATA</b><small>These are sample patient records for development and demonstration. They are not live hospital records.</small></div></div>
+  <section class="patient-stats">
+    <article><span class="stat-symbol">♟</span><div><small>Total Patients</small><b id="totalPatients">—</b></div></article>
+    <article><span class="stat-symbol green-symbol">⌂</span><div><small>Outpatients</small><b id="outpatients">—</b></div></article>
+    <article><span class="stat-symbol orange-symbol">▣</span><div><small>Currently Admitted</small><b id="admitted">—</b></div></article>
+    <article><span class="stat-symbol purple-symbol">✓</span><div><small>Discharged</small><b id="discharged">—</b></div></article>
+  </section>
+  <section class="panel patient-panel">
+    <div class="patient-toolbar"><div><h2>Patient Directory</h2><p>Search and manage registered patients</p></div><div class="toolbar-actions"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name, ID or phone..."></label><select id="statusFilter" aria-label="Filter by admission status"><option value="">All Status</option><option>Outpatient</option><option>Admitted</option><option>Discharged</option></select></div></div>
+    <div class="table-scroll"><table class="patient-table"><thead><tr><th>Patient</th><th>Patient ID</th><th>Contact</th><th>Blood Group</th><th>Admission Status</th><th>Registered</th><th>Actions</th></tr></thead><tbody id="patientRows"><tr><td colspan="7" class="state-cell">Loading patient records...</td></tr></tbody></table></div>
+    <div class="table-footer"><span id="resultCount">Loading...</span><div class="pagination"><button id="prevPage" disabled>← Previous</button><span id="pageLabel">Page 1</span><button id="nextPage" disabled>Next →</button></div></div>
+  </section>
+</main>
+<footer class="statusbar"><span class="health"><b>✓</b> Hospital Health Score: <strong>92/100</strong><i><em></em></i></span><span class="footer-brand">HOSPYNEX <i>Smarter Management. Better Care.</i></span><span class="online"><i></i> Demo Environment <small>v1.0.0</small></span></footer>
+</div>
+<div class="modal-backdrop" id="patientModal" hidden><section class="patient-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-heading"><div><span class="eyebrow">PATIENT RECORD</span><h2 id="modalTitle">Register New Patient</h2></div><button id="closeModal" class="close-btn" aria-label="Close">×</button></div>
+  <form id="patientForm">
+    <div class="form-grid">
+      <label class="wide">Full Name *<input name="full_name" required minlength="2" maxlength="120" placeholder="Enter patient's full name"></label>
+      <label>Gender *<select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+      <label>Date of Birth<input name="date_of_birth" type="date"></label>
+      <label>Phone Number *<input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></label>
+      <label>Email Address<input name="email" type="email" placeholder="patient@example.com"></label>
+      <label>Blood Group<select name="blood_group"><option value="">Unknown</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+      <label>Admission Status<select name="admission_status"><option>Outpatient</option><option>Admitted</option><option>Discharged</option></select></label>
+      <label>Emergency Contact<input name="emergency_contact" placeholder="Contact number"></label>
+      <label class="wide">Address<input name="address" placeholder="Patient address"></label>
+      <label class="wide">Medical History<textarea name="medical_history" rows="3" placeholder="Relevant medical history (optional)"></textarea></label>
+    </div>
+    <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="savePatient">Save Patient</button></div>
+  </form>
+</section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="patients.js"></script>
+</body></html>

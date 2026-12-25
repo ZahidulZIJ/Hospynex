@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#087fa5" />
+  <title>HOSPYNEX | Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="visual-panel">
+      <div class="visual-top">
+        <a class="brand" href="#" aria-label="HOSPYNEX home">
+          <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 5h10v14h14v10H29v14H19V29H5V19h14z"/></svg></span>
+          <span><strong>HOSPYNEX</strong><small>Smart Hospital Management System</small></span>
+        </a>
+        <span class="secure-label"><i></i> Secure access</span>
+      </div>
+
+      <div class="visual-copy">
+        <span class="eyebrow">HOSPITAL COMMAND CENTER</span>
+        <h1>Better care,<br><em>smarter management.</em></h1>
+        <p>One connected platform to manage hospital operations, people and patient care with confidence.</p>
+        <div class="feature-pills">
+          <span>Patient-first care</span><span>Real-time insights</span><span>Connected teams</span>
+        </div>
+      </div>
+
+      <div class="hospital-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="hospital-building">
+          <div class="building-top"><span>✚</span></div>
+          <div class="building-grid">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="building-door"></div>
+        </div>
+        <div class="side-building"><div></div><div></div><div></div><div></div></div>
+        <div class="ground"></div>
+        <div class="art-caption"><b>Care that connects.</b><span>Smarter decisions. Healthier tomorrow.</span></div>
+      </div>
+      <div class="visual-footer"><span>© 2026 HOSPYNEX</span><span>Smarter Management. Better Care.</span></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="mobile-brand">
+        <span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M19 5h10v14h14v10H29v14H19V29H5V19h14z"/></svg></span>
+        <span><strong>HOSPYNEX</strong><small>Smart Hospital Management System</small></span>
+      </div>
+      <div class="login-card">
+        <div class="login-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Admin sign in</h2>
+        <p class="intro">Enter your credentials to access the hospital command center.</p>
+
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="email" name="email" type="email" placeholder="admin@hospynex.com" autocomplete="username" required />
+          </div>
+
+          <div class="password-heading"><label for="password">Password</label><a href="#" id="forgotLink">Forgot password?</a></div>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+            <button class="eye-button" type="button" id="togglePassword" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+
+          <div class="form-options"><label class="remember"><input type="checkbox" id="remember" /> <span>Remember me</span></label><span class="session-note">Session protected</span></div>
+          <div id="message" class="message" role="alert" aria-live="polite"></div>
+          <button class="submit-button" id="submitButton" type="submit"><span>Sign in to dashboard</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <div class="login-divider"><span></span><small>AUTHORIZED PERSONNEL ONLY</small><span></span></div>
+        <div class="help-line">Need access? <a href="mailto:support@hospynex.com">Contact system administrator</a></div>
+      </div>
+      <div class="login-bottom"><span>© 2026 HOSPYNEX. All rights reserved.</span><span><i></i> System protected</span></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
